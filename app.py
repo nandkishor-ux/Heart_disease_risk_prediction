@@ -24,7 +24,8 @@ except Exception as e:
 
 # Header
 st.title("🫀 Heart Disease Risk Predictor")
-st.markdown("Enter patient clinical parameters below and click **Predict Risk**.")
+st.warning("Educational model demo only. Not clinically validated, not a diagnosis, and not intended to guide medical decisions.")
+st.markdown("Enter sample clinical features to explore the classifier.")
 
 # Input form
 with st.form("prediction_form"):
@@ -87,21 +88,21 @@ if submitted:
     st.divider()
 
     if probability < 0.30:
-        risk_level = "LOW RISK"
+        risk_level = "Low model score"
         alert_box = st.success
     elif probability < 0.60:
-        risk_level = "MODERATE RISK"
+        risk_level = "Mid model score"
         alert_box = st.warning
     else:
-        risk_level = "HIGH RISK"
+        risk_level = "High model score"
         alert_box = st.error
 
-    message = "Heart disease risk detected." if prediction == 1 else "No immediate heart disease detected."
+    message = "Model prediction: positive class" if prediction == 1 else "Model prediction: negative class"
     alert_box(f"### {message}")
 
     m1, m2, m3 = st.columns(3)
-    m1.metric("Predicted Class", "Disease" if prediction == 1 else "No Disease")
-    m2.metric("Probability", f"{probability * 100:.1f}%")
-    m3.metric("Risk Assessment", risk_level)
+    m1.metric("Predicted Class", "Positive" if prediction == 1 else "Negative")
+    m2.metric("Model score", f"{probability * 100:.1f}%")
+    m3.metric("Demo band", risk_level)
 
     st.caption("⚠️ For educational and informational purposes only. Not a substitute for professional medical advice.")
