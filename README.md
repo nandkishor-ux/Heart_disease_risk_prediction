@@ -1,9 +1,9 @@
 #  Heart Disease Risk Predictor
 
- n end-to-end Machine Learning web application that predicts heart disease risk based on 13 clinical parameters — classifying patients as **LOW**, **MODERATE**, or **HIGH** risk..
+ An end-to-end Machine Learning web application that predicts heart disease risk based on 13 clinical parameters — classifying patients as **LOW**, **MODERATE**, or **HIGH** risk..
 
 ![Python](https://img.shields.io/badge/Python-3.14-blue)
-![Flask](https://img.shields.io/badge/Flask-3.1-green)
+![Streamlit](https://img.shields.io/badge/Streamlit-app-green)
 ![Accuracy](https://img.shields.io/badge/Accuracy-85%25+-brightgreen)
 ![AUC-ROC](https://img.shields.io/badge/AUC--ROC-0.8674-orange)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey)
@@ -29,7 +29,7 @@
 
 ## Overview
 
-This project builds a complete machine learning pipeline — from raw data preprocessing to a deployed interactive Flask web application — for predicting heart disease risk. Given 13 clinical attributes (e.g., age, chest pain type, cholesterol), the model classifies a patient's heart disease risk into one of three categories: **Low**, **Moderate**, or **High**.
+This project builds a complete machine learning pipeline — from raw data preprocessing to a deployed interactive Streamlit web application — for predicting heart disease risk. Given 13 clinical attributes (e.g., age, chest pain type, cholesterol), the model predicts a binary class and displays illustrative score bands (not clinically validated risk categories).
 
 The model was trained on the **UCI Cleveland Heart Disease Dataset** (303 records) and achieves **85%+ accuracy** with an **AUC-ROC of 0.8674** using a Tuned Random Forest classifier.
 
@@ -48,7 +48,7 @@ Try the interactive deployed application here:
 - 📊 Comparison of multiple classifiers (Logistic Regression, Random Forest, Gradient Boosting)
 - ⚙️ Hyperparameter tuning using **GridSearchCV** (36 combinations evaluated)
 - ✅ **10-Fold Cross Validation** for robust evaluation
-- 🌐 Interactive Flask web app with a clean form-based UI
+- 🌐 Interactive Streamlit web app with a clean form-based UI
 - 📈 Visualizations: correlation heatmap, ROC curves, confusion matrices, feature importance
 
 ---
@@ -140,7 +140,7 @@ Top 5 clinical features influencing heart disease prediction:
 |---|---|
 | Language | Python 3.14 |
 | ML & Modeling | Scikit-learn, Random Forest, GridSearchCV |
-| Web Framework | Flask 3.1 |
+| Web Framework | Streamlit 3.1 |
 | Data Manipulation | Pandas, NumPy |
 | Visualization | Matplotlib, Seaborn |
 | Model Serialization | Joblib |
@@ -154,7 +154,7 @@ Top 5 clinical features influencing heart disease prediction:
 ```
 Heart_disease_risk_prediction/
 │
-├── app.py                              # Flask web application
+├── app.py                              # Streamlit web application
 ├── heart_disease_predictor.ipynb       # Full ML pipeline notebook
 ├── heart_cleveland_upload.csv          # Dataset
 ├── heart_disease_model.pkl             # Trained model (serialized)
@@ -197,11 +197,11 @@ source venv/bin/activate      # On Windows: venv\Scripts\activate
 # 3. Install dependencies
 pip install flask scikit-learn pandas numpy matplotlib seaborn joblib
 
-# 4. Run the Flask app
-python app.py
+# 4. Run the Streamlit app
+streamlit run app.py
 
 # 5. Open in your browser
-# http://127.0.0.1:5000
+# http://localhost:8501
 ```
 
 ---
@@ -239,3 +239,5 @@ The web app accepts the following 13 clinical inputs:
 **Nandkishor** — [GitHub](https://github.com/nandkishor-ux)
 
 If you found this project helpful, consider giving it a ⭐!
+
+**Important:** This notebook and Streamlit interface are an educational demonstration. Reported scores are from the project evaluation, not evidence of clinical validity. A negative model classification does not rule out disease.
